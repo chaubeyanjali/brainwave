@@ -1,0 +1,129 @@
+/* ── responsive.css ──────────────────────────────────────────────────── */
+
+/* ── Tablet  (≤ 900px) ────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 3rem 1.5rem 3rem;
+    min-height: auto;
+    gap: 2rem;
+  }
+  .hero-actions { justify-content: center; }
+  .hero-visual { order: -1; }
+  .brain-graphic { width: 220px; height: 220px; }
+  .brain-emoji { font-size: 5rem; }
+  .floating-badge.b2 { right: 0; }
+
+  .stats-inner { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+
+  .options-grid { grid-template-columns: 1fr; }
+
+  .results-stats { grid-template-columns: repeat(3, 1fr); }
+
+  .lb-table { font-size: 0.82rem; }
+  .lb-table thead th,
+  .lb-table tbody td { padding: 0.7rem 0.6rem; }
+}
+
+/* ── Mobile  (≤ 640px) ────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  /* Navbar */
+  .navbar { padding: 0 1.2rem; }
+  .nav-links,
+  .nav-actions .btn { display: none; }
+  .hamburger { display: flex; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    padding: 1.2rem 1.5rem 2rem;
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    gap: 0.25rem;
+    z-index: 90;
+  }
+  .nav-links.open a {
+    padding: 0.65rem 0.75rem;
+    font-size: 1rem;
+    display: block;
+  }
+  .nav-actions { gap: 0.5rem; }
+  .nav-actions .btn { display: inline-flex; padding: 0.45rem 0.9rem; font-size: 0.82rem; }
+
+  /* Hero */
+  .hero { padding: 2rem 1.2rem 2.5rem; gap: 1.5rem; }
+  .hero h1 { font-size: 1.7rem; }
+  .hero-subtitle { font-size: 0.9rem; }
+  .brain-graphic { width: 180px; height: 180px; }
+  .brain-emoji { font-size: 4rem; }
+  .floating-badge { font-size: 0.72rem; padding: 0.35rem 0.65rem; }
+  .floating-badge.b2 { display: none; }
+
+  /* Stats */
+  .stats-inner { grid-template-columns: repeat(3,1fr); gap: 0.75rem; padding: 0 0.5rem; }
+  .stat-number { font-size: 1.8rem; }
+  .stat-label  { font-size: 0.75rem; }
+
+  /* Categories */
+  .categories-section { padding: 3rem 1.2rem; }
+  .category-grid { grid-template-columns: 1fr; }
+
+  /* Features */
+  .features-section { padding: 3rem 1.2rem; }
+  .features-grid { grid-template-columns: 1fr 1fr; }
+
+  /* Setup */
+  .setup-page { padding: 1.5rem 1rem 3rem; }
+  .setup-card { padding: 1.5rem 1.2rem; border-radius: var(--radius-lg); }
+  .setup-card h1 { font-size: 1.3rem; }
+  .filter-row { gap: 0.5rem; }
+
+  /* Quiz */
+  .quiz-page { padding: 1.2rem 1rem 3rem; }
+  .quiz-header { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+  .question-card { padding: 1.4rem 1.2rem; border-radius: var(--radius-lg); }
+  .question-text { font-size: 1rem; }
+  .options-grid { grid-template-columns: 1fr; gap: 0.6rem; }
+  .option-card { padding: 0.75rem 0.9rem; }
+  .quiz-nav { gap: 0.5rem; }
+  .quiz-nav .btn { padding: 0.6rem 1.1rem; font-size: 0.85rem; }
+
+  /* Results */
+  .results-page { padding: 1.5rem 1rem 3rem; }
+  .score-hero { padding: 1.8rem 1.2rem; }
+  .results-stats { grid-template-columns: repeat(2, 1fr); }
+  .results-actions { flex-direction: column; align-items: stretch; }
+  .results-actions .btn { text-align: center; justify-content: center; }
+  .exp-item { padding: 1rem 1.1rem; }
+
+  /* Leaderboard */
+  .lb-page { padding: 1.5rem 1rem 3rem; }
+  .lb-header { flex-direction: column; align-items: flex-start; }
+  .lb-table-wrap { overflow-x: auto; }
+  /* Hide less important columns on small screens */
+  .lb-table th:nth-child(6),
+  .lb-table td:nth-child(6),
+  .lb-table th:nth-child(8),
+  .lb-table td:nth-child(8) { display: none; }
+
+  /* CTA */
+  .cta-section { padding: 3rem 1.2rem; }
+  .cta-box { padding: 2rem 1.2rem; border-radius: var(--radius-lg); }
+  .cta-box h2 { font-size: 1.4rem; }
+
+  /* Summary */
+  .setup-summary { flex-direction: column; gap: 0.4rem; }
+}
+
+/* ── Very small (≤ 380px) ─────────────────────────────────────────────── */
+@media (max-width: 380px) {
+  .hero h1 { font-size: 1.45rem; }
+  .stats-inner { grid-template-columns: 1fr; max-width: 200px; margin: 0 auto; }
+  .results-stats { grid-template-columns: 1fr 1fr; }
+  .features-grid { grid-template-columns: 1fr; }
+}
