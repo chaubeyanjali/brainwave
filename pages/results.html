@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Results – Brainwave</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/results.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+  <!-- ── Navbar ─────────────────────────────────────────────────────── -->
+  <nav class="navbar">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-icon">🧠</div>
+      Brainwave
+    </a>
+    <ul class="nav-links" id="navMenu">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#categories">Explore Quizzes</a></li>
+      <li><a href="leaderboard.html">Leaderboard</a></li>
+      <li><a href="../index.html#about">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── Results Page ───────────────────────────────────────────────── -->
+  <main class="results-page">
+    <div class="results-inner">
+
+      <!-- Score Hero -->
+      <div class="score-hero">
+        <div class="score-ring-wrap">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-track" cx="60" cy="60" r="52"/>
+            <circle id="scoreRing" cx="60" cy="60" r="52"
+                    stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+          </svg>
+          <div class="score-center">
+            <span id="scoreLabel">0%</span>
+            <span id="scoreSubLabel">0 / 0</span>
+          </div>
+        </div>
+        <p id="encourageMsg">Calculating…</p>
+        <p class="score-meta">Quiz completed!</p>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="results-stats">
+        <div class="res-stat-card">
+          <div class="res-stat-icon">✅</div>
+          <div class="res-stat-val" id="resCorrect">—</div>
+          <div class="res-stat-label">Correct</div>
+        </div>
+        <div class="res-stat-card">
+          <div class="res-stat-icon">❌</div>
+          <div class="res-stat-val" id="resIncorrect">—</div>
+          <div class="res-stat-label">Incorrect</div>
+        </div>
+        <div class="res-stat-card">
+          <div class="res-stat-icon">⏭</div>
+          <div class="res-stat-val" id="resUnanswered">—</div>
+          <div class="res-stat-label">Skipped</div>
+        </div>
+        <div class="res-stat-card">
+          <div class="res-stat-icon">❓</div>
+          <div class="res-stat-val" id="resTotal">—</div>
+          <div class="res-stat-label">Total Questions</div>
+        </div>
+        <div class="res-stat-card">
+          <div class="res-stat-icon">🎯</div>
+          <div class="res-stat-val" id="resAccuracy">—</div>
+          <div class="res-stat-label">Accuracy</div>
+        </div>
+        <div class="res-stat-card">
+          <div class="res-stat-icon">⏱</div>
+          <div class="res-stat-val" id="resTime">—</div>
+          <div class="res-stat-label">Time Taken</div>
+        </div>
+        <div class="res-stat-card">
+          <div class="res-stat-icon">🎯</div>
+          <div class="res-stat-val" id="resDifficulty">—</div>
+          <div class="res-stat-label">Difficulty</div>
+        </div>
+        <div class="res-stat-card">
+          <div class="res-stat-icon">📂</div>
+          <div class="res-stat-val" id="resCategory" style="font-size:1rem;">—</div>
+          <div class="res-stat-label">Category</div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="results-actions">
+        <button class="btn btn-primary btn-lg" id="saveScoreBtn">🏆 Save to Leaderboard</button>
+        <button class="btn btn-outline btn-lg" id="toggleExplanations">📖 View Answer Explanations</button>
+        <button class="btn btn-ghost btn-lg" id="restartBtn">🔄 Restart Quiz</button>
+        <button class="btn btn-ghost btn-lg" id="homeBtn">🏠 Back to Home</button>
+        <button class="btn btn-ghost btn-lg" id="leaderboardBtn">🏆 Leaderboard</button>
+      </div>
+
+      <!-- Explanation Section -->
+      <div id="explanationSection" class="hidden">
+        <div class="exp-section-header">
+          <h2>📋 Answer Explanations</h2>
+        </div>
+        <div class="explanations-list" id="explanations"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ── Save Score Modal ────────────────────────────────────────────── -->
+  <div class="modal-overlay hidden" id="saveModal">
+    <div class="modal-box">
+      <h2>🏆 Save Your Score</h2>
+      <p>Enter your name to save this result to the local leaderboard.</p>
+      <form id="saveForm">
+        <div class="form-group">
+          <label for="playerName">Your Name</label>
+          <input type="text" id="playerName" placeholder="e.g. Alex Johnson"
+                 maxlength="30" autocomplete="off" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="closeSaveModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Score 🎉</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Toast ──────────────────────────────────────────────────────── -->
+  <div class="toast" id="toast"></div>
+
+  <script src="../js/quizQuestions.js"></script>
+  <script src="../js/results.js"></script>
+</body>
+</html>
