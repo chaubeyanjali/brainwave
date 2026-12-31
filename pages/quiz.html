@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz – Brainwave</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/quiz.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+  <!-- ── Navbar ─────────────────────────────────────────────────────── -->
+  <nav class="navbar">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-icon">🧠</div>
+      Brainwave
+    </a>
+    <ul class="nav-links" id="navMenu">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#categories">Explore Quizzes</a></li>
+      <li><a href="leaderboard.html">Leaderboard</a></li>
+      <li><a href="../index.html#about">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── Loading ────────────────────────────────────────────────────── -->
+  <div id="loadingView" class="hidden">
+    <div class="loading-spinner"></div>
+    <p>Preparing your quiz…</p>
+  </div>
+
+  <!-- ── Setup Screen ───────────────────────────────────────────────── -->
+  <div id="setupView" class="setup-page">
+    <div class="setup-card">
+      <h1>⚙️ Configure Your Quiz</h1>
+      <p class="subtitle">Select a category, difficulty and number of questions to begin.</p>
+
+      <div class="setup-divider"></div>
+
+      <!-- Category -->
+      <p class="setup-label">📂 Category</p>
+      <div class="filter-row" id="categoryFilters">
+        <button class="cat-filter-btn active" data-category="All">All</button>
+        <button class="cat-filter-btn" data-category="Science">🔬 Science</button>
+        <button class="cat-filter-btn" data-category="Technology">💻 Technology</button>
+        <button class="cat-filter-btn" data-category="History">📜 History</button>
+        <button class="cat-filter-btn" data-category="Geography">🌍 Geography</button>
+        <button class="cat-filter-btn" data-category="Sports">⚽ Sports</button>
+        <button class="cat-filter-btn" data-category="Entertainment">🎬 Entertainment</button>
+        <button class="cat-filter-btn" data-category="General Knowledge">🧠 General Knowledge</button>
+      </div>
+
+      <div class="setup-divider"></div>
+
+      <!-- Difficulty -->
+      <p class="setup-label">🎯 Difficulty</p>
+      <div class="filter-row">
+        <button class="diff-btn active" data-diff="All">All Levels</button>
+        <button class="diff-btn" data-diff="Easy">🟢 Easy</button>
+        <button class="diff-btn" data-diff="Medium">🟡 Medium</button>
+        <button class="diff-btn" data-diff="Hard">🔴 Hard</button>
+      </div>
+
+      <div class="setup-divider"></div>
+
+      <!-- Count -->
+      <p class="setup-label">❓ Number of Questions</p>
+      <div class="filter-row">
+        <button class="count-btn" data-count="5">5</button>
+        <button class="count-btn active" data-count="10">10</button>
+        <button class="count-btn" data-count="15">15</button>
+        <button class="count-btn" data-count="20">20</button>
+      </div>
+
+      <div class="setup-divider"></div>
+
+      <!-- Summary -->
+      <p class="setup-label">📋 Quiz Summary</p>
+      <div class="setup-summary" id="setupSummary"></div>
+
+      <button class="btn btn-primary btn-lg" id="startQuizBtn" style="width:100%;">
+        🚀 Start Quiz
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Active Quiz ─────────────────────────────────────────────────── -->
+  <div id="quizView" class="quiz-page hidden">
+
+    <!-- Quiz Header -->
+    <div class="quiz-header">
+      <div class="quiz-meta">
+        <span class="cat-label" id="quizCategory">Category</span>
+        <span class="diff-badge" id="quizDiff">Difficulty</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <!-- Timer -->
+        <div class="timer-wrap" id="timerWrap">
+          <svg viewBox="0 0 42 42">
+            <circle class="timer-track" cx="21" cy="21" r="18"/>
+            <circle class="timer-fill" cx="21" cy="21" r="18" id="timerRing"/>
+            <text x="21" y="26" text-anchor="middle" font-size="11" font-weight="700"
+                  font-family="Poppins,sans-serif" fill="#8875D8" id="timerCount">30</text>
+          </svg>
+          <span class="timer-label">sec</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="exitQuizBtn">✕ Exit</button>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-area">
+      <div class="progress-top">
+        <span class="q-counter">Question <strong id="questionNum">1</strong> of <span id="questionTotal">10</span></span>
+        <span class="q-pct" id="progressPct">10%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar" style="width:10%"></div>
+      </div>
+    </div>
+
+    <!-- Question Card -->
+    <div class="question-card">
+      <p class="question-text" id="questionText">Loading question…</p>
+      <div class="options-grid" id="optionsContainer"></div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="quiz-nav">
+      <button class="btn btn-ghost" id="prevBtn" disabled>← Previous</button>
+      <span class="spacer"></span>
+      <button class="btn btn-primary" id="nextBtn">Next →</button>
+      <button class="btn btn-primary hidden" id="submitQuizBtn" style="background:var(--success);">
+        ✅ Submit Quiz
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ── Confirm dialog ─────────────────────────────────────────────── -->
+  <div class="confirm-overlay hidden" id="confirmOverlay">
+    <div class="confirm-box">
+      <p id="confirmMsg"></p>
+      <div class="confirm-actions">
+        <button class="btn btn-ghost" id="confirmNo">Cancel</button>
+        <button class="btn btn-primary" id="confirmYes">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toast ──────────────────────────────────────────────────────── -->
+  <div class="toast" id="toast"></div>
+
+  <script src="../js/quizQuestions.js"></script>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>
