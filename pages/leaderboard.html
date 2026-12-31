@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leaderboard – Brainwave</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/results.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+  <!-- ── Navbar ─────────────────────────────────────────────────────── -->
+  <nav class="navbar">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-icon">🧠</div>
+      Brainwave
+    </a>
+    <ul class="nav-links" id="navMenu">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#categories">Explore Quizzes</a></li>
+      <li><a href="leaderboard.html" class="active">Leaderboard</a></li>
+      <li><a href="../index.html#about">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="quiz.html" class="btn btn-primary btn-sm">Start Quiz</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── Leaderboard ────────────────────────────────────────────────── -->
+  <main class="lb-page">
+    <div class="lb-inner">
+
+      <div class="lb-header">
+        <div>
+          <h1>🏆 Leaderboard</h1>
+          <p>Top 10 scores saved on this device — sorted by accuracy, then speed.</p>
+        </div>
+        <div class="lb-controls">
+          <select id="filterDiff" aria-label="Filter by difficulty">
+            <option value="All">All Difficulties</option>
+            <option value="Easy">🟢 Easy</option>
+            <option value="Medium">🟡 Medium</option>
+            <option value="Hard">🔴 Hard</option>
+            <option value="Mixed">Mixed</option>
+          </select>
+          <button class="btn btn-danger btn-sm" id="clearBtn">🗑 Clear Data</button>
+          <a href="quiz.html" class="btn btn-primary btn-sm">🚀 Play Again</a>
+        </div>
+      </div>
+
+      <!-- Demo notice -->
+      <div class="lb-demo-note">
+        ℹ️ This is a <strong>local demonstration leaderboard</strong>. Scores are stored only in your browser's localStorage and are not shared online.
+      </div>
+
+      <!-- Table -->
+      <div class="lb-table-wrap" style="margin-top:1.5rem;">
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Player</th>
+              <th>Score</th>
+              <th>Accuracy</th>
+              <th>Difficulty</th>
+              <th>Category</th>
+              <th>Time</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="lbBody"></tbody>
+        </table>
+        <!-- Empty state -->
+        <div class="lb-empty" id="lbEmpty">
+          <div class="empty-icon">🏆</div>
+          <h3>No scores yet</h3>
+          <p>Complete a quiz and save your score to appear here.</p>
+          <a href="quiz.html" class="btn btn-primary" style="margin-top:1rem;">Start Your First Quiz →</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ── Confirm dialog ─────────────────────────────────────────────── -->
+  <div class="confirm-overlay hidden" id="confirmOverlay">
+    <div class="confirm-box">
+      <p id="confirmMsg"></p>
+      <div class="confirm-actions">
+        <button class="btn btn-ghost" id="confirmNo">Cancel</button>
+        <button class="btn btn-danger" id="confirmYes">Yes, Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toast ──────────────────────────────────────────────────────── -->
+  <div class="toast" id="toast"></div>
+
+  <script src="../js/quizQuestions.js"></script>
+  <script src="../js/leaderboard.js"></script>
+</body>
+</html>
