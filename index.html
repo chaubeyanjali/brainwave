@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brainwave – Challenge Your Mind</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- ── Navbar ─────────────────────────────────────────────────────── -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">🧠</div>
+      Brainwave
+    </a>
+    <ul class="nav-links" id="navMenu">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="#categories">Explore Quizzes</a></li>
+      <li><a href="pages/leaderboard.html">Leaderboard</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="pages/quiz.html" class="btn btn-primary btn-sm">Start Quiz</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── Hero ───────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-eyebrow">✨ Interactive General Knowledge Quiz</span>
+      <h1>Ready to <span class="highlight">Challenge Your Brain?</span></h1>
+      <p class="hero-subtitle">
+        Explore your knowledge, discover new facts and see how far your brain can take you.
+        40+ questions across 7 categories with timers, leaderboards and instant feedback.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" data-action="start-quiz">
+          🚀 Start Quiz
+        </button>
+        <button class="btn btn-outline btn-lg" data-action="explore">
+          📚 Explore Categories
+        </button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="brain-graphic">
+        <div class="brain-bg"></div>
+        <div class="brain-emoji">🧠</div>
+        <div class="floating-badge b1">⏱ 30s Timer</div>
+        <div class="floating-badge b2">🏆 Leaderboard</div>
+        <div class="floating-badge b3">📊 Instant Results</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Stats ──────────────────────────────────────────────────────── -->
+  <section class="stats-section">
+    <div class="stats-inner">
+      <div class="stat-card reveal">
+        <div class="stat-number" id="statQuestions">0</div>
+        <div class="stat-label">Total Questions</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number" id="statCategories">0</div>
+        <div class="stat-label">Categories</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number" id="statLevels">0</div>
+        <div class="stat-label">Difficulty Levels</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Categories ─────────────────────────────────────────────────── -->
+  <section class="categories-section reveal" id="categories">
+    <div class="section-header">
+      <h2>Explore Quiz Categories</h2>
+      <p>Pick a topic you love or challenge yourself with something new.</p>
+    </div>
+    <div class="category-grid" id="categoryGrid">
+      <!-- Populated by main.js -->
+    </div>
+  </section>
+
+  <!-- ── Features / About ───────────────────────────────────────────── -->
+  <section class="features-section reveal" id="about">
+    <div class="features-inner">
+      <div class="section-header">
+        <h2>Why Brainwave?</h2>
+        <p>Everything you need for an engaging, educational quiz experience.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Countdown Timer</h3>
+          <p>30 seconds per question keeps the pace exciting and focused.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📖</div>
+          <h3>Instant Explanations</h3>
+          <p>Learn why each answer is correct with clear, factual explanations.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏆</div>
+          <h3>Local Leaderboard</h3>
+          <p>Save your score and compete with your past best attempts.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Difficulty Levels</h3>
+          <p>Easy, Medium or Hard — play at your own comfort level.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Mobile Friendly</h3>
+          <p>Fully responsive design works great on phones and tablets.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔄</div>
+          <h3>Shuffle & Replay</h3>
+          <p>Questions are shuffled every session for a fresh experience.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA Banner ─────────────────────────────────────────────────── -->
+  <section class="cta-section reveal">
+    <div class="cta-box">
+      <h2>🎓 Ready to test your knowledge?</h2>
+      <p>Challenge Your Mind. Expand Your Knowledge.</p>
+      <button class="btn btn-white btn-lg" data-action="start-quiz">
+        Start Quiz Now →
+      </button>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────────────────── -->
+  <footer>
+    <strong>Brainwave</strong> — Challenge Your Mind. Expand Your Knowledge.<br />
+    <small style="margin-top:0.3rem;display:block;">
+      Built with ❤️ using HTML, CSS &amp; Vanilla JavaScript
+    </small>
+  </footer>
+
+  <!-- ── Toast ──────────────────────────────────────────────────────── -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/quizQuestions.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
